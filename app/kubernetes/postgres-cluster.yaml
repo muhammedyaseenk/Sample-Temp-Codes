@@ -1,0 +1,21 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: postgres-cluster
+  namespace: acrm-production
+spec:
+  instances: 3
+  postgresql:
+    parameters:
+      max_connections: "1000"
+      shared_buffers: "2GB"
+      effective_cache_size: "6GB"
+      work_mem: "32MB"
+      maintenance_work_mem: "256MB"
+    bootstrap:
+      initdb:
+        database: acrm
+        owner: acrm
+  storage:
+    size: 1Ti
+    storageClass: ssd
